@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anything-backend-runtime"
+version = "0.1.0"
+description = "Queue-based Python backend runtime over llama, DanbotNL, and diffusion runtimes."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Anything backend contributors" }]
+dependencies = [
+  "llama-server-runtime",
+  "danbotnl-runtime",
+  "diffusion-lora-runtime",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anything_backend_runtime"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: tests that require local models, external runtimes, or long-running hardware-backed inference",
+]
+
+[tool.uv.sources]
+llama-server-runtime = { path = "D:/Anything/libs/llama-server-runtime", editable = true }
+danbotnl-runtime = { path = "D:/Anything/libs/danbotnl-runtime", editable = true }
+diffusion-lora-runtime = { path = "D:/Anything/libs/diffusion-lora-runtime", editable = true }
+torch = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
